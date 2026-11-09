@@ -1,0 +1,70 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : [],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-f6f22219c74102c3da70.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.24.0"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "FR761_RX_default_project",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "FR761_RX_default_default_XC8_compile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-FR761_RX_default_default_XC8_compile-d3ef7943eb761c3d0ab0.json",
+					"name" : "FR761_RX_default_default_XC8_compile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "FR761_RX_default_image_3ZFMXrgc::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-FR761_RX_default_image_3ZFMXrgc-8b3ff3f38d159a85f0e1.json",
+					"name" : "FR761_RX_default_image_3ZFMXrgc",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/yiming/00work/FR761_RX_V06.X/_build/FR761_RX/default",
+		"source" : "D:/yiming/00work/FR761_RX_V06.X/cmake/FR761_RX/default"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	}
+}

@@ -3,7 +3,7 @@ set(CMAKE_HOST_SYSTEM_NAME "Windows")
 set(CMAKE_HOST_SYSTEM_VERSION "10.0.26200")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "")
 
-include("D:/yiming/00work/FR761_RX_V04.X/cmake/FR761_RX/default/.generated/toolchain.cmake")
+include("D:/yiming/04github/FR761_RX/FR761_RX_V05.X/cmake/FR761_RX/default/.generated/toolchain.cmake")
 
 set(CMAKE_SYSTEM "Generic")
 set(CMAKE_SYSTEM_NAME "Generic")

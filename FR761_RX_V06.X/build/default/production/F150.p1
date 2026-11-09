@@ -1,0 +1,294 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"12 ./gpio.h
+[; ;./gpio.h: 12: extern void HIBEAM_ON(void) ;
+[v _HIBEAM_ON `(v ~T0 @X0 0 ef ]
+"16
+[; ;./gpio.h: 16: extern void DRL_POS_OFF(void) ;
+[v _DRL_POS_OFF `(v ~T0 @X0 0 ef ]
+"15
+[; ;./gpio.h: 15: extern void POS_ON(void) ;
+[v _POS_ON `(v ~T0 @X0 0 ef ]
+"14
+[; ;./gpio.h: 14: extern void DRL_ON(void) ;
+[v _DRL_ON `(v ~T0 @X0 0 ef ]
+"144 F150.c
+[; ;F150.c: 144:     }
+[c E43 9 41 10 42 11 43 12 76 17 49 18 50 19 51 148 180 .. ]
+[n E43 CarControlMode eOffDayP eOffDayN eParkDayP eParkDayN eLobeamDayP eLobeamDayN eAutoDayP eAutoDayN eOffNightP eOffNightN eParkNightP eParkNightN eLobeamNightP eLobeamNightN eAutoNightP eAutoNightN  ]
+"13 ./gpio.h
+[; ;./gpio.h: 13: extern void HIBEAM_OFF(void) ;
+[v _HIBEAM_OFF `(v ~T0 @X0 0 ef ]
+"50 F150.c
+[; ;F150.c: 50: void func_F150(const uint8_t *data) {
+[v _func_F150 `(v ~T0 @X0 1 ef1`*Cuc ]
+{
+[e :U _func_F150 ]
+[v _data `*Cuc ~T0 @X0 1 r1 ]
+[f ]
+"51
+[; ;F150.c: 51:   CarControlMode_t ContorlMode = data[2];
+[v _ContorlMode `uc ~T0 @X0 1 a ]
+[e = _ContorlMode *U + _data * -> -> 2 `i `x -> -> # *U _data `i `x ]
+"52
+[; ;F150.c: 52:   CarStatus_t ControlStatus = data[0];
+[v _ControlStatus `uc ~T0 @X0 1 a ]
+[e = _ControlStatus *U + _data * -> -> 0 `i `x -> -> # *U _data `i `x ]
+"54
+[; ;F150.c: 54:   if ((ControlStatus & 0x0F) == 0x04) {
+[e $ ! == & -> _ControlStatus `i -> 15 `i -> 4 `i 2  ]
+{
+"56
+[; ;F150.c: 56:     if ((data[1] & ((uint8_t)0xC0U)) != 0U) {
+[e $ ! != -> & -> *U + _data * -> -> 1 `i `x -> -> # *U _data `i `x `i -> -> -> 192 `ui `uc `i `ui -> 0 `ui 3  ]
+{
+"57
+[; ;F150.c: 57:       HIBEAM_ON();
+[e ( _HIBEAM_ON ..  ]
+"58
+[; ;F150.c: 58:     }
+}
+[e :U 3 ]
+"60
+[; ;F150.c: 60:     switch (ContorlMode) {
+[e $U 5  ]
+{
+"61
+[; ;F150.c: 61:     case eOffDayP:
+[e :U 6 ]
+"63
+[; ;F150.c: 63:       DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"64
+[; ;F150.c: 64:       break;
+[e $U 4  ]
+"66
+[; ;F150.c: 66:     case eOffDayN:
+[e :U 7 ]
+"68
+[; ;F150.c: 68:       DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"69
+[; ;F150.c: 69:       break;
+[e $U 4  ]
+"71
+[; ;F150.c: 71:     case eOffNightP:
+[e :U 8 ]
+"73
+[; ;F150.c: 73:       DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"74
+[; ;F150.c: 74:       break;
+[e $U 4  ]
+"76
+[; ;F150.c: 76:     case eOffNightN:
+[e :U 9 ]
+"78
+[; ;F150.c: 78:       DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"79
+[; ;F150.c: 79:       break;
+[e $U 4  ]
+"81
+[; ;F150.c: 81:     case eParkDayP:
+[e :U 10 ]
+"83
+[; ;F150.c: 83:       POS_ON();
+[e ( _POS_ON ..  ]
+"84
+[; ;F150.c: 84:       break;
+[e $U 4  ]
+"86
+[; ;F150.c: 86:     case eParkDayN:
+[e :U 11 ]
+"88
+[; ;F150.c: 88:       POS_ON();
+[e ( _POS_ON ..  ]
+"89
+[; ;F150.c: 89:       break;
+[e $U 4  ]
+"91
+[; ;F150.c: 91:     case eParkNightP:
+[e :U 12 ]
+"93
+[; ;F150.c: 93:       POS_ON();
+[e ( _POS_ON ..  ]
+"94
+[; ;F150.c: 94:       break;
+[e $U 4  ]
+"96
+[; ;F150.c: 96:     case eParkNightN:
+[e :U 13 ]
+"98
+[; ;F150.c: 98:       POS_ON();
+[e ( _POS_ON ..  ]
+"99
+[; ;F150.c: 99:       break;
+[e $U 4  ]
+"101
+[; ;F150.c: 101:     case eAutoDayP:
+[e :U 14 ]
+"103
+[; ;F150.c: 103:       DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"104
+[; ;F150.c: 104:       break;
+[e $U 4  ]
+"106
+[; ;F150.c: 106:     case eAutoDayN:
+[e :U 15 ]
+"108
+[; ;F150.c: 108:       DRL_ON();
+[e ( _DRL_ON ..  ]
+"109
+[; ;F150.c: 109:       break;
+[e $U 4  ]
+"111
+[; ;F150.c: 111:     case eAutoNightP:
+[e :U 16 ]
+"113
+[; ;F150.c: 113:       POS_ON();
+[e ( _POS_ON ..  ]
+"114
+[; ;F150.c: 114:       break;
+[e $U 4  ]
+"116
+[; ;F150.c: 116:     case eAutoNightN:
+[e :U 17 ]
+"118
+[; ;F150.c: 118:       POS_ON();
+[e ( _POS_ON ..  ]
+"119
+[; ;F150.c: 119:       break;
+[e $U 4  ]
+"121
+[; ;F150.c: 121:     case eLobeamDayP:
+[e :U 18 ]
+"123
+[; ;F150.c: 123:       POS_ON();
+[e ( _POS_ON ..  ]
+"124
+[; ;F150.c: 124:       break;
+[e $U 4  ]
+"126
+[; ;F150.c: 126:     case eLobeamDayN:
+[e :U 19 ]
+"128
+[; ;F150.c: 128:       POS_ON();
+[e ( _POS_ON ..  ]
+"129
+[; ;F150.c: 129:       break;
+[e $U 4  ]
+"131
+[; ;F150.c: 131:     case eLobeamNightP:
+[e :U 20 ]
+"133
+[; ;F150.c: 133:       POS_ON();
+[e ( _POS_ON ..  ]
+"134
+[; ;F150.c: 134:       break;
+[e $U 4  ]
+"136
+[; ;F150.c: 136:     case eLobeamNightN:
+[e :U 21 ]
+"138
+[; ;F150.c: 138:       POS_ON();
+[e ( _POS_ON ..  ]
+"139
+[; ;F150.c: 139:       break;
+[e $U 4  ]
+"141
+[; ;F150.c: 141:     default:
+[e :U 22 ]
+"143
+[; ;F150.c: 143:       break;
+[e $U 4  ]
+"144
+[; ;F150.c: 144:     }
+}
+[e $U 4  ]
+[e :U 5 ]
+[e [\ _ContorlMode , $ . `E43 0 6
+ , $ . `E43 1 7
+ , $ . `E43 8 8
+ , $ . `E43 9 9
+ , $ . `E43 2 10
+ , $ . `E43 3 11
+ , $ . `E43 10 12
+ , $ . `E43 11 13
+ , $ . `E43 6 14
+ , $ . `E43 7 15
+ , $ . `E43 14 16
+ , $ . `E43 15 17
+ , $ . `E43 4 18
+ , $ . `E43 5 19
+ , $ . `E43 12 20
+ , $ . `E43 13 21
+ 22 ]
+[e :U 4 ]
+"146
+[; ;F150.c: 146:   } else if ((ControlStatus == 0x01) && ((data[1] & 0x0F) == 0x08)) {
+}
+[e $U 23  ]
+[e :U 2 ]
+[e $ ! && == -> _ControlStatus `i -> 1 `i == & -> *U + _data * -> -> 1 `i `x -> -> # *U _data `i `x `i -> 15 `i -> 8 `i 24  ]
+{
+"148
+[; ;F150.c: 148:     DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"149
+[; ;F150.c: 149:     HIBEAM_OFF();
+[e ( _HIBEAM_OFF ..  ]
+"150
+[; ;F150.c: 150:   } else if ((ControlStatus == 0x31) && ((data[1] & 0x0F) == 0x08)) {
+}
+[e $U 25  ]
+[e :U 24 ]
+[e $ ! && == -> _ControlStatus `i -> 49 `i == & -> *U + _data * -> -> 1 `i `x -> -> # *U _data `i `x `i -> 15 `i -> 8 `i 26  ]
+{
+"152
+[; ;F150.c: 152:     DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"153
+[; ;F150.c: 153:     HIBEAM_OFF();
+[e ( _HIBEAM_OFF ..  ]
+"154
+[; ;F150.c: 154:   } else if ((ControlStatus == 0x11) && ((data[1] & 0x0F) == 0x08)) {
+}
+[e $U 27  ]
+[e :U 26 ]
+[e $ ! && == -> _ControlStatus `i -> 17 `i == & -> *U + _data * -> -> 1 `i `x -> -> # *U _data `i `x `i -> 15 `i -> 8 `i 28  ]
+{
+"156
+[; ;F150.c: 156:     DRL_POS_OFF();
+[e ( _DRL_POS_OFF ..  ]
+"157
+[; ;F150.c: 157:     HIBEAM_OFF();
+[e ( _HIBEAM_OFF ..  ]
+"158
+[; ;F150.c: 158:   } else {
+}
+[e $U 29  ]
+[e :U 28 ]
+{
+"160
+[; ;F150.c: 160:   }
+}
+[e :U 29 ]
+[e :U 27 ]
+[e :U 25 ]
+[e :U 23 ]
+"163
+[; ;F150.c: 163:   if ((data[1] & ((uint8_t)0xC0U)) == 0U) {
+[e $ ! == -> & -> *U + _data * -> -> 1 `i `x -> -> # *U _data `i `x `i -> -> -> 192 `ui `uc `i `ui -> 0 `ui 30  ]
+{
+"164
+[; ;F150.c: 164:     HIBEAM_OFF();
+[e ( _HIBEAM_OFF ..  ]
+"165
+[; ;F150.c: 165:   }
+}
+[e :U 30 ]
+"166
+[; ;F150.c: 166: }
+[e :UE 1 ]
+}

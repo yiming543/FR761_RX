@@ -37,18 +37,18 @@ endif()
 
 
 # Main target for this project
-add_executable(FR761_RX_default_image_qVrovDUC ${FR761_RX_default_library_list})
+add_executable(FR761_RX_default_image_MKjxbsKy ${FR761_RX_default_library_list})
 
-set_target_properties(FR761_RX_default_image_qVrovDUC PROPERTIES
+set_target_properties(FR761_RX_default_image_MKjxbsKy PROPERTIES
     OUTPUT_NAME "default"
     SUFFIX ".elf"
     ADDITIONAL_CLEAN_FILES "${output_extensions}"
     RUNTIME_OUTPUT_DIRECTORY "${FR761_RX_default_output_dir}")
-target_link_libraries(FR761_RX_default_image_qVrovDUC PRIVATE ${FR761_RX_default_default_XC8_FILE_TYPE_link})
+target_link_libraries(FR761_RX_default_image_MKjxbsKy PRIVATE ${FR761_RX_default_default_XC8_FILE_TYPE_link})
 # Add the link options from the rule file.
-FR761_RX_default_link_rule( FR761_RX_default_image_qVrovDUC)
+FR761_RX_default_link_rule( FR761_RX_default_image_MKjxbsKy)
 
 
 #Add objcopy steps
-FR761_RX_default_objcopy_lss_rule(FR761_RX_default_image_qVrovDUC)
+FR761_RX_default_objcopy_lss_rule(FR761_RX_default_image_MKjxbsKy)
 
