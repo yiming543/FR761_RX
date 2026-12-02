@@ -5182,9 +5182,9 @@ int main(void) {
 
   while (1) {
 
+    __asm("clrwdt");
     LIN_handler();
     func_main();
-    __asm("clrwdt");
   }
 
 }

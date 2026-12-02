@@ -134,22 +134,22 @@ typedef uint32_t uint_fast32_t;
 typedef uint8_t CarControlMode_t;
 typedef uint8_t CarStatus_t;
 enum CarControlMode {
-  eOffDayP = 0x09,
-  eOffDayN = 0x29,
-  eParkDayP = 0x0A,
-  eParkDayN = 0x2A,
-  eLobeamDayP = 0x0B,
-  eLobeamDayN = 0x2B,
-  eAutoDayP = 0x0C,
-  eAutoDayN = 0x4C,
   eOffNightP = 0x11,
   eOffNightN = 0x31,
+  eOffDayP = 0x09,
+  eOffDayN = 0x29,
   eParkNightP = 0x12,
   eParkNightN = 0x32,
+  eParkDayP = 0x0A,
+  eParkDayN = 0x2A,
+  eAutoNightP = 0x94,
+  eAutoNightN = 0xB4,
+  eAutoDayP = 0x0C,
+  eAutoDayN = 0x4C,
   eLobeamNightP = 0x13,
   eLobeamNightN = 0x33,
-  eAutoNightP = 0x94,
-  eAutoNightN = 0xB4
+  eLobeamDayP = 0x0B,
+  eLobeamDayN = 0x2B,
 };
 
 enum CarStatus {
@@ -159,7 +159,7 @@ enum CarStatus {
   eDoorUnLock = 0x11,
   eTimeOut = 0x31,
 };
-# 50 "F150.c"
+# 49 "F150.c"
 void func_F150(const uint8_t *data) {
   CarControlMode_t ContorlMode = data[2];
   CarStatus_t ControlStatus = data[0];
@@ -175,77 +175,65 @@ void func_F150(const uint8_t *data) {
 
       DRL_POS_OFF();
       break;
-
     case eOffDayN:
 
       DRL_POS_OFF();
       break;
-
     case eOffNightP:
 
       DRL_POS_OFF();
       break;
-
     case eOffNightN:
 
       DRL_POS_OFF();
-      break;
-
-    case eParkDayP:
-
-      POS_ON();
-      break;
-
-    case eParkDayN:
-
-      POS_ON();
       break;
 
     case eParkNightP:
 
       POS_ON();
       break;
-
     case eParkNightN:
 
       POS_ON();
       break;
+    case eParkDayP:
 
-    case eAutoDayP:
-
-      DRL_POS_OFF();
+      POS_ON();
       break;
+    case eParkDayN:
 
-    case eAutoDayN:
-
-      DRL_ON();
+      POS_ON();
       break;
 
     case eAutoNightP:
 
       POS_ON();
       break;
-
     case eAutoNightN:
 
       POS_ON();
+      break;
+    case eAutoDayP:
+
+      DRL_POS_OFF();
+      break;
+    case eAutoDayN:
+
+      DRL_ON();
       break;
 
     case eLobeamDayP:
 
       POS_ON();
       break;
-
     case eLobeamDayN:
 
       POS_ON();
       break;
-
     case eLobeamNightP:
 
       POS_ON();
       break;
-
     case eLobeamNightN:
 
       POS_ON();

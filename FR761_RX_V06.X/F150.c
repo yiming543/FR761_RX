@@ -12,22 +12,22 @@
 typedef uint8_t CarControlMode_t;
 typedef uint8_t CarStatus_t;
 enum CarControlMode {
-  eOffDayP = 0x09,
-  eOffDayN = 0x29,
-  eParkDayP = 0x0A,
-  eParkDayN = 0x2A,
-  eLobeamDayP = 0x0B,
-  eLobeamDayN = 0x2B,
-  eAutoDayP = 0x0C,
-  eAutoDayN = 0x4C,
   eOffNightP = 0x11,
   eOffNightN = 0x31,
+  eOffDayP = 0x09,
+  eOffDayN = 0x29,
   eParkNightP = 0x12,
   eParkNightN = 0x32,
+  eParkDayP = 0x0A,
+  eParkDayN = 0x2A,
+  eAutoNightP = 0x94,
+  eAutoNightN = 0xB4,
+  eAutoDayP = 0x0C,
+  eAutoDayN = 0x4C,
   eLobeamNightP = 0x13,
   eLobeamNightN = 0x33,
-  eAutoNightP = 0x94,
-  eAutoNightN = 0xB4
+  eLobeamDayP = 0x0B,
+  eLobeamDayN = 0x2B,
 };
 
 enum CarStatus {
@@ -46,12 +46,11 @@ enum CarStatus {
 // #define mTURN_RIGHT 0B00100000 // 0x20 data[1]
 #define HIBESM_MASK ((uint8_t)0xC0U)
 
-
 void func_F150(const uint8_t *data) {
   CarControlMode_t ContorlMode = data[2];
   CarStatus_t ControlStatus = data[0];
 
-  if ((ControlStatus & 0x0F) == 0x04) {// for KD
+  if ((ControlStatus & 0x0F) == 0x04) { // for KD
     // 0x24 0x80 or 0x24 0x40 or 0x24 0xC0
     if ((data[1] & HIBESM_MASK) != 0U) {
       HIBEAM_ON();
@@ -62,77 +61,65 @@ void func_F150(const uint8_t *data) {
       // POS OFF
       DRL_POS_OFF();
       break;
-
     case eOffDayN:
       // POS OFF
       DRL_POS_OFF();
       break;
-
     case eOffNightP:
       // POS OFF
       DRL_POS_OFF();
       break;
-
     case eOffNightN:
       // POS OFF
       DRL_POS_OFF();
-      break;
-
-    case eParkDayP:
-      // POS ON
-      POS_ON();
-      break;
-
-    case eParkDayN:
-      // POS ON
-      POS_ON();
       break;
 
     case eParkNightP:
       // POS ON
       POS_ON();
       break;
-
     case eParkNightN:
       // POS ON
       POS_ON();
       break;
-
-    case eAutoDayP:
-      // POS OFF
-      DRL_POS_OFF();
+    case eParkDayP:
+      // POS ON
+      POS_ON();
       break;
-
-    case eAutoDayN:
-      // DRL ON
-      DRL_ON();
+    case eParkDayN:
+      // POS ON
+      POS_ON();
       break;
 
     case eAutoNightP:
       // POS ON
       POS_ON();
       break;
-
     case eAutoNightN:
       // POS ON
       POS_ON();
+      break;
+    case eAutoDayP:
+      // POS OFF
+      DRL_POS_OFF();
+      break;
+    case eAutoDayN:
+      // DRL ON
+      DRL_ON();
       break;
 
     case eLobeamDayP:
       // POS ON
       POS_ON();
       break;
-
     case eLobeamDayN:
       // POS ON
       POS_ON();
       break;
-
     case eLobeamNightP:
       // POS ON
       POS_ON();
       break;
-
     case eLobeamNightN:
       // POS ON
       POS_ON();

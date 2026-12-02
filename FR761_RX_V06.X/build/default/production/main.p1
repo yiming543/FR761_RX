@@ -29,8 +29,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "427
 [; ;C:/Users/t00904/.mchp_packs/Microchip/PIC16F1xxxx_DFP/1.5.133/xc8\pic\include\proc/pic16f15213.h: 427: extern volatile INTCONbits_t INTCONbits __attribute__((address(0x00B)));
 [v _INTCONbits `VS35 ~T0 @X0 0 e@11 ]
-"77 main.c
-[; ;main.c: 77:     LIN_handler();
+"78 main.c
+[; ;main.c: 78:     LIN_handler();
 [c E38 0 1 2 3 4 5 6 7 8 9 .. ]
 [n E38 . LIN_RX_IDLE LIN_RX_BREAK LIN_RX_SYNC LIN_RX_PID LIN_RX_DATA LIN_RX_CHECKSUM LIN_RX_TX_DATA LIN_RX_RDY LIN_RX_ERROR LIN_RX_WAIT  ]
 "115 ./mcc_generated_files/LINDrivers/lin_slave.h
@@ -517,14 +517,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 434 ]
 {
 "77
-[; ;main.c: 77:     LIN_handler();
-[e ( _LIN_handler ..  ]
-"78
-[; ;main.c: 78:     func_main();
-[e ( _func_main ..  ]
-"79
-[; ;main.c: 79:     __asm("clrwdt");
+[; ;main.c: 77:     __asm("clrwdt");
 [; <" clrwdt ;# ">
+"78
+[; ;main.c: 78:     LIN_handler();
+[e ( _LIN_handler ..  ]
+"79
+[; ;main.c: 79:     func_main();
+[e ( _func_main ..  ]
 "80
 [; ;main.c: 80:   }
 }

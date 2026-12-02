@@ -63,7 +63,7 @@ ERROR 2
 [e E3342 . `uc
 LIN_CMD_SIGNAL 1
 ]
-"77 D:\yiming\00work\FR761_RX_V06.X\main.c
+"78 D:\yiming\00work\FR761_RX_V06.X\main.c
 [e E38 . `uc
 LIN_RX_IDLE 0
 LIN_RX_BREAK 1
@@ -76,24 +76,24 @@ LIN_RX_RDY 7
 LIN_RX_ERROR 8
 LIN_RX_WAIT 9
 ]
-"144 D:\yiming\00work\FR761_RX_V06.X\F150.c
+"131 D:\yiming\00work\FR761_RX_V06.X\F150.c
 [e E43 CarControlMode `uc
-eOffDayP 9
-eOffDayN 41
-eParkDayP 10
-eParkDayN 42
-eLobeamDayP 11
-eLobeamDayN 43
-eAutoDayP 12
-eAutoDayN 76
 eOffNightP 17
 eOffNightN 49
+eOffDayP 9
+eOffDayN 41
 eParkNightP 18
 eParkNightN 50
-eLobeamNightP 19
-eLobeamNightN 51
+eParkDayP 10
+eParkDayN 42
 eAutoNightP 148
 eAutoNightN 180
+eAutoDayP 12
+eAutoDayN 76
+eLobeamNightP 19
+eLobeamNightN 51
+eLobeamDayP 11
+eLobeamDayN 43
 ]
 "4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\memcpy.c
 [v _memcpy memcpy `(*.39v  1 e 2 0 ]
@@ -103,7 +103,7 @@ eAutoNightN 180
 [v ___fladd __fladd `(d  1 e 4 0 ]
 "4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul8_16.c
 [v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
-"50 D:\yiming\00work\FR761_RX_V06.X\F150.c
+"49 D:\yiming\00work\FR761_RX_V06.X\F150.c
 [v _func_F150 func_F150 `(v  1 e 1 0 ]
 "20 D:\yiming\00work\FR761_RX_V06.X\func_main.c
 [v _Clear_No_Call_Warning Clear_No_Call_Warning `(v  1 e 1 0 ]
@@ -627,16 +627,16 @@ eAutoNightN 180
 [v processLIN@cmd cmd `uc  1 a 1 8 ]
 "62
 } 0
-"50 D:\yiming\00work\FR761_RX_V06.X\F150.c
+"49 D:\yiming\00work\FR761_RX_V06.X\F150.c
 [v _func_F150 func_F150 `(v  1 e 1 0 ]
 {
-"52
-[v func_F150@ControlStatus ControlStatus `uc  1 a 1 3 ]
 "51
-[v func_F150@ContorlMode ContorlMode `uc  1 a 1 2 ]
+[v func_F150@ControlStatus ControlStatus `uc  1 a 1 3 ]
 "50
+[v func_F150@ContorlMode ContorlMode `uc  1 a 1 2 ]
+"49
 [v func_F150@data data `*.4DCuc  1 p 1 0 ]
-"166
+"153
 } 0
 "41 D:\yiming\00work\FR761_RX_V06.X\gpio.c
 [v _POS_ON POS_ON `(v  1 e 1 0 ]

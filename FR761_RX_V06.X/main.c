@@ -74,9 +74,9 @@ int main(void) {
 
   while (1) {
     // Add your application code
+    CLRWDT();
     LIN_handler();
     func_main();
-    CLRWDT();
   }
   // return 0;
 }
